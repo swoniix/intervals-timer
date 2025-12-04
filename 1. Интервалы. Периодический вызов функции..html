@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Интервалы. Периодический вызов функции.</title>
+    <style>
+        #header1{
+            display: none;
+            background-color: rgb(31, 70, 104);
+        }
+        #header2{
+            display: block;
+            background-color: rgb(150, 65, 44);
+        }
+    </style>
+</head>
+<body>
+    <p id="par"></p>
+    <h1 id="header1"></h1>
+    <!-- <h1 id="header2"> </h1> -->
+    <script>   
+    let counter=0
+    function block(t){
+        let h1 = document.createElement("h1")
+        let text = document.createTextNode(t)
+        h1.append(text)
+        return h1
+    }
+    function show(){
+        counter++
+        document.getElementById("par").textContent=counter
+        if(counter==10){
+            document.getElementById("header1").style.display='none'
+            document.getElementsByTagName("body")[0].append(block("Header2"))
+            clearInterval(idTimer)
+        }
+    }
+    
+        let idTimer = setInterval("show()", 1000);
+    </script>
+</body>
+</html>

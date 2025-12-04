@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .qa{
+            background-color:gainsboro ;
+            padding: 0.5em;
+            border-radius: 10px;
+        }
+        .btn{
+            margin:10px 5px
+        }
+    </style>
+</head>
+<body>
+    <div class="qa">
+        <div id="questions"></div>
+        <form id="answers">
+            <!-- <input type="checkbox" id="ans"> Для создания самостоятельной исполняемой программы <br>
+            <input type="checkbox" id="ans"> Для обработки событий на web-странице <br>
+            <input type="checkbox" id="ans"> Для добавления днамики и интеллекта в web-страницу <br>
+            <input type="checkbox" id="ans"> все варианты верны <br> -->
+        </form>
+        <button class="btn" id="btn" onclick="checkAnswer()">Answer</button>
+        <div class="timer">Осталось: <span id="time">10</span> seconds</div>
+    </div>
+    <script>
+        let questions = ['Для создания самостоятельной исполняемой программы']
+        let answers = ['Для обработки событий на web-странице', 'Для добавления днамики и интеллекта в web-страницу','все варианты верны']
+
+        let timeLeft=10;
+        let timer = setInterval(()=>{
+            document.getElementById('time').textContent=timeLeft
+            timeLeft--
+            if(timeLeft<0){
+                checkAnswer(true)
+            }
+        },1000)
+        let current=0
+        function QuA(){
+            document.getElementById('questions').innerHTML = questions[current]
+            let ans=document.getElementById('answers')
+            ans.innerHTML =""
+            for(let i=0;i<answers[current].length;i++){
+                ans.innerHTML = answers[i]
+            }
+        }
+    </script>
+</body>
+</html>
